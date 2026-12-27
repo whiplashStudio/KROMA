@@ -86,7 +86,7 @@ public partial class MainWindow : Window
         (double r, double g, double b) = hue switch
         {
             < 60 => (c, x, 0d), < 120 => (x, c, 0d), < 180 => (0d, c, x),
-            < 240 => (0d, x, c), < 300 => (x, 0d, c), _ => (c, 0, x)
+            < 240 => (0d, x, c), < 300 => (x, 0d, c), _ => (c, 0d, x)
         };
         return Color.FromRgb((byte)((r + m) * 255), (byte)((g + m) * 255), (byte)((b + m) * 255));
     }
