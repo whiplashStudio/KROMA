@@ -11,9 +11,9 @@ public partial class MainWindow : Window
     private readonly ControllerService _controller = new();
     private readonly DispatcherTimer _frameTimer = new() { Interval = TimeSpan.FromMilliseconds(35) };
     private readonly DispatcherTimer _scanTimer = new() { Interval = TimeSpan.FromSeconds(2) };
-    private List<Color> _sequence = [ColorFromHex("#7C3AED"), ColorFromHex("#00D4FF"), ColorFromHex("#FF4D9D")];
+    private List<Color> _sequence = [ColorFromHex("#2583FF"), ColorFromHex("#00D4FF"), ColorFromHex("#FF4D9D")];
     private string _mode = "Solid";
-    private Color _solid = ColorFromHex("#7C3AED");
+    private Color _solid = ColorFromHex("#2583FF");
     private DateTime _started = DateTime.UtcNow;
     private bool _wasConnected;
 
@@ -60,6 +60,7 @@ public partial class MainWindow : Window
         colour = Scale(colour, BrightnessSlider.Value);
         PreviewLight.Fill = new SolidColorBrush(colour);
         ColourSwatch.Background = new SolidColorBrush(colour);
+        PickerSwatch.Background = new SolidColorBrush(_solid);
         HexLabel.Text = $"#{colour.R:X2}{colour.G:X2}{colour.B:X2}";
         if (_controller.IsConnected)
             _controller.SetLightbar(colour.R, colour.G, colour.B);
@@ -113,10 +114,19 @@ public partial class MainWindow : Window
     private void Cycle_Click(object sender, RoutedEventArgs e) { _sequence = ReadSequence(); _mode = "Cycle"; _started = DateTime.UtcNow; RenderFrame(); }
     private void Pulse_Click(object sender, RoutedEventArgs e) { _mode = "Pulse"; _started = DateTime.UtcNow; RenderFrame(); }
 
-    private void ApplyColour_Click(object sender, RoutedEventArgs e)
+    private void ChooseColour_Click(object sender, RoutedEventArgs e)
     {
-        try { _solid = ColorFromHex(HexInput.Text); _mode = "Solid"; RenderFrame(); }
-        catch { MessageBox.Show("Enter a valid hex colour such as #7C3AED.", "KROMA", MessageBoxButton.OK, MessageBoxImage.Information); }
+        using var dialog = new System.Windows.Forms.ColorDialog
+        {
+            Color = System.Drawing.Color.FromArgb(_solid.R, _solid.G, _solid.B),
+            FullOpen = true,
+            AnyColor = true
+        };
+        if (dialog.ShowDialog() != System.Windows.Forms.DialogResult.OK) return;
+        _solid = Color.FromRgb(dialog.Color.R, dialog.Color.G, dialog.Color.B);
+        _mode = "Solid";
+        _started = DateTime.UtcNow;
+        RenderFrame();
     }
 
     private void Settings_Changed(object sender, RoutedPropertyChangedEventArgs<double> e)
@@ -154,9 +164,9 @@ public partial class MainWindow : Window
         SpeedSlider.Value = Math.Clamp(profile.Speed, 0.2, 3);
         BrightnessSlider.Value = Math.Clamp(profile.Brightness, 0.05, 1);
         _sequence = profile.Colours.Select(ColorFromHex).ToList();
-        _solid = _sequence.FirstOrDefault(ColorFromHex("#7C3AED"));
+        _solid = _sequence.FirstOrDefault(ColorFromHex("#2583FF"));
         SequenceInput.Text = string.Join(", ", profile.Colours);
-        HexInput.Text = profile.Colours.FirstOrDefault() ?? "#7C3AED";
+        
         _mode = profile.Mode is "Rainbow" or "Cycle" or "Pulse" ? profile.Mode : "Solid";
         _started = DateTime.UtcNow;
         RenderFrame();
