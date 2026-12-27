@@ -11,7 +11,7 @@ public partial class MainWindow : Window
     private readonly ControllerService _controller = new();
     private readonly DispatcherTimer _frameTimer = new() { Interval = TimeSpan.FromMilliseconds(35) };
     private readonly DispatcherTimer _scanTimer = new() { Interval = TimeSpan.FromSeconds(2) };
-    private readonly List<Color> _sequence = [ColorFromHex("#7C3AED"), ColorFromHex("#00D4FF"), ColorFromHex("#FF4D9D")];
+    private List<Color> _sequence = [ColorFromHex("#7C3AED"), ColorFromHex("#00D4FF"), ColorFromHex("#FF4D9D")];
     private string _mode = "Solid";
     private Color _solid = ColorFromHex("#7C3AED");
     private DateTime _started = DateTime.UtcNow;
