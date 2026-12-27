@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Windows;
 using System.Windows.Media;
+using Color = System.Windows.Media.Color;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 
