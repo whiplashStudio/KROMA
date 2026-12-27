@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Media;
 using Color = System.Windows.Media.Color;
+using MessageBox = System.Windows.MessageBox;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 
@@ -125,6 +126,23 @@ public partial class MainWindow : Window
         };
         if (dialog.ShowDialog() != System.Windows.Forms.DialogResult.OK) return;
         _solid = Color.FromRgb(dialog.Color.R, dialog.Color.G, dialog.Color.B);
+        _mode = "Solid";
+        _started = DateTime.UtcNow;
+        RenderFrame();
+    }
+
+
+    private void PresetBlue_Click(object sender, RoutedEventArgs e) => ApplyPreset("#2583FF");
+    private void PresetPurple_Click(object sender, RoutedEventArgs e) => ApplyPreset("#9B6DFF");
+    private void PresetCyan_Click(object sender, RoutedEventArgs e) => ApplyPreset("#00D4FF");
+    private void PresetPink_Click(object sender, RoutedEventArgs e) => ApplyPreset("#FF4D9D");
+    private void PresetAmber_Click(object sender, RoutedEventArgs e) => ApplyPreset("#FFB020");
+    private void PresetYellow_Click(object sender, RoutedEventArgs e) => ApplyPreset("#F5E642");
+    private void PresetWhite_Click(object sender, RoutedEventArgs e) => ApplyPreset("#FFFFFF");
+
+    private void ApplyPreset(string hex)
+    {
+        _solid = ColorFromHex(hex);
         _mode = "Solid";
         _started = DateTime.UtcNow;
         RenderFrame();
