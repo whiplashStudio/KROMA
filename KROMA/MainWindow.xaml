@@ -10,7 +10,7 @@
         <Border Width="38" Height="38" CornerRadius="12" Background="#2B2142" Margin="0,0,12,0">
           <TextBlock Text="K" FontSize="23" FontWeight="Bold" Foreground="#C4B5FD" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         </Border>
-        <StackPanel><TextBlock Text="KROMA" FontSize="23" FontWeight="Bold" CharacterSpacing="170"/><TextBlock Text="CONTROLLER LIGHTING STUDIO" FontSize="9" Foreground="{StaticResource MutedBrush}" CharacterSpacing="130" Margin="1,2,0,0"/></StackPanel>
+        <StackPanel><TextBlock Text="KROMA" FontSize="23" FontWeight="Bold"/><TextBlock Text="CONTROLLER LIGHTING STUDIO" FontSize="9" Foreground="{StaticResource MutedBrush}" Margin="1,2,0,0"/></StackPanel>
       </StackPanel>
       <Border HorizontalAlignment="Right" Background="{StaticResource PanelBrush}" CornerRadius="12" Padding="13,9">
         <StackPanel Orientation="Horizontal">
@@ -24,7 +24,7 @@
       <Border Grid.Column="0" Background="{StaticResource PanelBrush}" CornerRadius="18" Padding="24" Margin="0,0,12,0">
         <Grid>
           <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-          <StackPanel><TextBlock Text="LIGHTING PREVIEW" Foreground="{StaticResource MutedBrush}" FontSize="10" FontWeight="SemiBold" CharacterSpacing="120"/><TextBlock Text="Your controller, your colours" FontSize="19" FontWeight="SemiBold" Margin="0,7,0,0"/></StackPanel>
+          <StackPanel><TextBlock Text="LIGHTING PREVIEW" Foreground="{StaticResource MutedBrush}" FontSize="10" FontWeight="SemiBold"/><TextBlock Text="Your controller, your colours" FontSize="19" FontWeight="SemiBold" Margin="0,7,0,0"/></StackPanel>
           <Grid Grid.Row="1" Margin="0,20">
             <Border Background="#0A0D13" CornerRadius="16"/>
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -44,7 +44,7 @@
                   <TextBlock Canvas.Left="202" Canvas.Top="157" Text="SONY" Foreground="#727987" FontSize="9" FontWeight="Bold"/>
                 </Canvas>
               </Viewbox>
-              <TextBlock Text="DUALSENSE LIGHTBAR" FontSize="9" Foreground="{StaticResource MutedBrush}" CharacterSpacing="130" Margin="0,12,0,0"/>
+              <TextBlock Text="DUALSENSE LIGHTBAR" FontSize="9" Foreground="{StaticResource MutedBrush}" Margin="0,12,0,0"/>
             </StackPanel>
           </Grid>
           <Grid Grid.Row="2">
@@ -56,7 +56,7 @@
       <Border Grid.Column="1" Background="{StaticResource PanelBrush}" CornerRadius="18" Padding="24" Margin="12,0,0,0">
         <ScrollViewer VerticalScrollBarVisibility="Auto">
           <StackPanel>
-            <TextBlock Text="LIGHTING CONTROLS" Foreground="{StaticResource MutedBrush}" FontSize="10" FontWeight="SemiBold" CharacterSpacing="120"/>
+            <TextBlock Text="LIGHTING CONTROLS" Foreground="{StaticResource MutedBrush}" FontSize="10" FontWeight="SemiBold"/>
             <TextBlock Text="Choose an effect" FontSize="19" FontWeight="SemiBold" Margin="0,7,0,15"/>
             <UniformGrid Columns="2" Rows="2">
               <Button Content="Solid colour" Margin="0,0,6,6" Click="Solid_Click"/>
@@ -64,19 +64,19 @@
               <Button Content="Colour cycle" Margin="0,6,6,0" Click="Cycle_Click"/>
               <Button Content="Pulse" Margin="6,6,0,0" Click="Pulse_Click"/>
             </UniformGrid>
-            <TextBlock Text="CUSTOM COLOUR" Foreground="{StaticResource MutedBrush}" FontSize="10" Margin="0,23,0,8" CharacterSpacing="100"/>
+            <TextBlock Text="CUSTOM COLOUR" Foreground="{StaticResource MutedBrush}" FontSize="10" Margin="0,23,0,8"/>
             <DockPanel><TextBox x:Name="HexInput" Text="#7C3AED" MaxLength="7" VerticalContentAlignment="Center"/><Button Content="Apply" Margin="8,0,0,0" Click="ApplyColour_Click"/></DockPanel>
-            <TextBlock Text="COLOUR SEQUENCE" Foreground="{StaticResource MutedBrush}" FontSize="10" Margin="0,20,0,8" CharacterSpacing="100"/>
+            <TextBlock Text="COLOUR SEQUENCE" Foreground="{StaticResource MutedBrush}" FontSize="10" Margin="0,20,0,8"/>
             <TextBox x:Name="SequenceInput" Text="#7C3AED, #00D4FF, #FF4D9D" ToolTip="Enter colours separated by commas"/>
             <TextBlock Text="Separate colours with commas. Example: #FF0000, #00FF00, #0000FF" Foreground="{StaticResource MutedBrush}" FontSize="10" TextWrapping="Wrap" Margin="0,6,0,0"/>
-            <TextBlock Text="ANIMATION SPEED" Foreground="{StaticResource MutedBrush}" FontSize="10" Margin="0,20,0,4" CharacterSpacing="100"/>
+            <TextBlock Text="ANIMATION SPEED" Foreground="{StaticResource MutedBrush}" FontSize="10" Margin="0,20,0,4"/>
             <DockPanel><TextBlock Text="Slow" Foreground="{StaticResource MutedBrush}" FontSize="10"/><TextBlock Text="Fast" Foreground="{StaticResource MutedBrush}" FontSize="10" DockPanel.Dock="Right"/></DockPanel>
             <Slider x:Name="SpeedSlider" Minimum="0.2" Maximum="3" Value="1" TickFrequency="0.1" ValueChanged="Settings_Changed"/>
-            <TextBlock Text="BRIGHTNESS" Foreground="{StaticResource MutedBrush}" FontSize="10" Margin="0,15,0,4" CharacterSpacing="100"/>
+            <TextBlock Text="BRIGHTNESS" Foreground="{StaticResource MutedBrush}" FontSize="10" Margin="0,15,0,4"/>
             <DockPanel><TextBlock Text="Dim" Foreground="{StaticResource MutedBrush}" FontSize="10"/><TextBlock Text="Full" Foreground="{StaticResource MutedBrush}" FontSize="10" DockPanel.Dock="Right"/></DockPanel>
             <Slider x:Name="BrightnessSlider" Minimum="0.05" Maximum="1" Value="1" ValueChanged="Settings_Changed"/>
             <Separator Background="#2B3242" Margin="0,20,0,15"/>
-            <TextBlock Text="PROFILES" Foreground="{StaticResource MutedBrush}" FontSize="10" CharacterSpacing="100"/>
+            <TextBlock Text="PROFILES" Foreground="{StaticResource MutedBrush}" FontSize="10"/>
             <DockPanel Margin="0,9,0,0"><TextBox x:Name="ProfileNameInput" Text="My profile"/><Button Content="Save" Margin="8,0,0,0" Click="SaveProfile_Click"/></DockPanel>
             <DockPanel Margin="0,8,0,0"><ComboBox x:Name="ProfileList" MinWidth="130" DisplayMemberPath="."/><Button Content="Load" Margin="8,0,0,0" Click="LoadProfile_Click"/><Button Content="Refresh" Margin="6,0,0,0" Click="RefreshProfiles_Click"/></DockPanel>
             <Button Content="STOP ANIMATION" Background="#30202A" BorderBrush="#5A3448" HorizontalAlignment="Stretch" Margin="0,18,0,0" Click="Stop_Click"/>
@@ -85,8 +85,8 @@
       </Border>
     </Grid>
     <DockPanel Grid.Row="2">
-      <TextBlock Text="KROMA  /  USB LIGHTBAR CONTROL" Foreground="{StaticResource MutedBrush}" FontSize="10" CharacterSpacing="90"/>
-      <TextBlock Text="DUALSENSE + DUALSENSE EDGE" Foreground="{StaticResource MutedBrush}" FontSize="10" DockPanel.Dock="Right" CharacterSpacing="80"/>
+      <TextBlock Text="KROMA  /  USB LIGHTBAR CONTROL" Foreground="{StaticResource MutedBrush}" FontSize="10"/>
+      <TextBlock Text="DUALSENSE + DUALSENSE EDGE" Foreground="{StaticResource MutedBrush}" FontSize="10" DockPanel.Dock="Right"/>
     </DockPanel>
   </Grid>
 </Window>
