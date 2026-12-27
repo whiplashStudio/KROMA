@@ -85,8 +85,8 @@ public partial class MainWindow : Window
         double c = value * saturation, x = c * (1 - Math.Abs((hue / 60 % 2) - 1)), m = value - c;
         (double r, double g, double b) = hue switch
         {
-            < 60 => (c, x, 0), < 120 => (x, c, 0), < 180 => (0, c, x),
-            < 240 => (0, x, c), < 300 => (x, 0, c), _ => (c, 0, x)
+            < 60 => (c, x, 0d), < 120 => (x, c, 0d), < 180 => (0d, c, x),
+            < 240 => (0d, x, c), < 300 => (x, 0d, c), _ => (c, 0, x)
         };
         return Color.FromRgb((byte)((r + m) * 255), (byte)((g + m) * 255), (byte)((b + m) * 255));
     }
